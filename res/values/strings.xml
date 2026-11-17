@@ -117,17 +117,22 @@
     <string name="background_log_export_failed">Could not export log</string>
 
     <string name="app_picker_all_apps">All Apps</string>
-    <string name="moment_section_experience">Launch and experience</string>
     <string name="moment_notification_section">Notification opening</string>
     <string name="moment_settings_title">Moment</string>
-    <string name="moment_tutorial_fullscreen_title">Expand to full screen</string>
-    <string name="moment_tutorial_fullscreen_description">Double-tap the navigation handle at the bottom of a Moment to open it full screen</string>
-    <string name="moment_tutorial_close_title">Close Moment</string>
-    <string name="moment_tutorial_close_description">Touch and hold the navigation handle at the bottom of a Moment to close it</string>
+    <string name="moment_tutorial_fullscreen_description">Double-tap the handle for full screen</string>
+    <string name="moment_tutorial_close_description">Hold the handle to close</string>
+    <string name="moment_tutorial_unavailable">Animation unavailable</string>
+    <string name="moment_tutorial_move_description">Drag the handle to move</string>
+    <string name="moment_tutorial_resize_description">Drag a corner to resize</string>
+    <string name="moment_tutorial_compact_description">Shrink to park; tap the preview to restore</string>
+    <string name="moment_tutorial_compact_drop_description">Swipe toward the upper-right window target; release to open Compact</string>
+    <string name="moment_tutorial_back_description">Tap the handle to go back</string>
     <string name="moment_enabled_title">Enable Moment</string>
+    <string name="moment_compact_collection_tutorial_title">Shared Compact collection</string>
+    <string name="moment_compact_collection_tutorial_description">Stash three Compacts behind one edge handle. Tap the handle to reveal the group, then drag one card out; the remaining cards automatically fill the space</string>
     <string name="moment_nav_handle_double_tap_title">Double tap for Moment</string>
-    <string name="moment_nav_handle_double_tap_summary">Enter Moment by double-tapping the navigation handle</string>
-    <string name="moment_nav_handle_double_tap_description">Double-tap the navigation handle to turn the current app into a Moment; from the Home screen, double-tap to open all apps</string>
+    <string name="moment_nav_handle_double_tap_summary">Enter Compact by double-tapping the navigation handle</string>
+    <string name="moment_nav_handle_double_tap_description">Double-tap the navigation handle to turn the current app into Compact; tap the preview to restore a regular floating window. From the Home screen, double-tap to open all apps</string>
     <string name="moment_nav_handle_double_tap_switch_title">Use double-tap gesture</string>
     <string name="moment_nav_handle_double_tap_animation_description">Animation showing how to enter Moment</string>
     <string name="replay_animation">Replay animation</string>
@@ -317,7 +322,4 @@
         <item quantity="other">%d excluded apps</item>
     </plurals>
 
-    <string name="moment_aspect_ratio_title">Window aspect ratio</string>
-    <string name="moment_aspect_ratio_device">Device ratio</string>
-    <string name="moment_aspect_ratio_fixed">16:9</string>
 </resources>
