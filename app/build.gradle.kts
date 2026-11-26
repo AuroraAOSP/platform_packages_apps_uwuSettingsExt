@@ -24,6 +24,37 @@ android {
         debug {
             applicationIdSuffix = ".dev"
         }
+        release {
+            isDebuggable = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "../proguard-rules.pro",
+                "proguard-rules.pro",
+            )
+	    applicationIdSuffix = ".dev"
+        }
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    packaging {
+        resources.excludes += setOf(
+            "META-INF/LICENSE",
+            "META-INF/LICENSE.txt",
+            "META-INF/LICENSE.md",
+            "META-INF/NOTICE",
+            "META-INF/NOTICE.txt",
+            "META-INF/NOTICE.md",
+            "META-INF/DEPENDENCIES",
+            "META-INF/AL2.0",
+            "META-INF/LGPL2.1",
+        )
     }
 
     sourceSets {
@@ -74,12 +105,13 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended:1.7.0-alpha01")
     implementation("androidx.compose.material3:material3:1.5.0-alpha16")
     implementation("androidx.compose.ui:ui:1.10.0-alpha01")
-    implementation("androidx.compose.ui:ui-tooling-preview:1.10.0-alpha01")
     implementation("com.google.android.material:material:1.14.0-alpha08")
     implementation("com.airbnb.android:lottie:6.5.2")
 
     debugImplementation("androidx.compose.ui:ui-tooling:1.10.0-alpha01")
-    debugImplementation(fileTree("../system_libs/debug-runtime") { include("*.jar") })
+    debugImplementation("androidx.compose.ui:ui-tooling-preview:1.10.0-alpha01")
+    // Both standalone variants need the SettingsTheme runtime; keep platform stubs compile-only.
+    implementation(fileTree("../system_libs/debug-runtime") { include("*.jar") })
 }
 
 tasks.withType<JavaCompile>().configureEach {
