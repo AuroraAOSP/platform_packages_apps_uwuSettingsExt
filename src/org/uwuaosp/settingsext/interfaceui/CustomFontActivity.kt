@@ -112,12 +112,14 @@ private fun CustomFontScreen(onNavigateUp: () -> Unit) {
                     }
                     FontImportResult.UnsupportedFile ->
                         showToast(context, R.string.custom_font_file_invalid)
+                    FontImportResult.InvalidFont ->
+                        showToast(context, R.string.custom_font_error_invalid_file)
                     FontImportResult.NoFonts ->
                         showToast(context, R.string.custom_font_archive_no_fonts)
                     FontImportResult.InvalidArchive ->
                         showToast(context, R.string.custom_font_archive_invalid)
                     FontImportResult.TooLarge ->
-                        showToast(context, R.string.custom_font_archive_too_large)
+                        showToast(context, R.string.custom_font_import_too_large)
                     FontImportResult.Failed ->
                         showToast(context, R.string.custom_font_import_failed)
                 }
@@ -204,28 +206,19 @@ private fun CustomFontScreen(onNavigateUp: () -> Unit) {
                             val font = selectedFont ?: return@Button
                             scope.launch {
                                 operationRunning = true
-                                val result =
-                                    withContext(Dispatchers.IO) {
-                                        runCatching { controller.install(font) }
-                                            .getOrElse {
-                                                FontOperationResult.Failed(
-                                                    FontManager.RESULT_ERROR_INVALID_FONT_FILE
-                                                )
-                                            }
-                                    }
+                                val result = withContext(Dispatchers.IO) { controller.install(font) }
                                 operationRunning = false
-                                when (result) {
-                                    is FontOperationResult.Success -> {
-                                        activeFont = result.displayName
-                                        showToast(context, R.string.custom_font_apply_success)
-                                    }
-                                    is FontOperationResult.Failed ->
-                                        showErrorToast(
-                                            context,
-                                            fontOperationErrorMessage(result.errorCode),
-                                        )
-                                    FontOperationResult.InvalidFile ->
-                                        showToast(context, R.string.custom_font_file_invalid)
+                                if (result == FontOperationResult.Success) {
+                                    activeFont = font.displayName
+                                    showToast(context, R.string.custom_font_apply_success)
+                                } else {
+                                    showErrorToast(
+                                        context,
+                                        fontOperationErrorMessage(
+                                            result,
+                                            R.string.custom_font_apply_failed,
+                                        ),
+                                    )
                                 }
                             }
                         },
@@ -254,20 +247,21 @@ private fun CustomFontScreen(onNavigateUp: () -> Unit) {
                             scope.launch {
                                 operationRunning = true
                                 val result =
-                                    withContext(Dispatchers.IO) {
-                                        runCatching { controller.restoreDefault() }
-                                            .getOrDefault(
-                                                FontManager.RESULT_ERROR_FAILED_UPDATE_CONFIG
-                                            )
-                                    }
+                                    withContext(Dispatchers.IO) { controller.restoreDefault() }
                                 operationRunning = false
-                                if (result == FontManager.RESULT_SUCCESS) {
+                                if (result == FontOperationResult.Success) {
                                     activeFont = null
                                     fonts = emptyList()
                                     selectedId = null
                                     showToast(context, R.string.custom_font_restore_success)
                                 } else {
-                                    showErrorToast(context, fontOperationErrorMessage(result))
+                                    showErrorToast(
+                                        context,
+                                        fontOperationErrorMessage(
+                                            result,
+                                            R.string.custom_font_restore_failed,
+                                        ),
+                                    )
                                 }
                             }
                         },
@@ -331,7 +325,18 @@ private fun showErrorToast(context: Context, message: Int) {
     Toast.makeText(context, message, Toast.LENGTH_LONG).show()
 }
 
-private fun fontOperationErrorMessage(errorCode: Int): Int {
+private fun fontOperationErrorMessage(result: FontOperationResult, fallback: Int): Int {
+    return when (result) {
+        FontOperationResult.InvalidFile -> R.string.custom_font_error_invalid_file
+        FontOperationResult.UnreadableFile -> R.string.custom_font_error_unreadable_file
+        FontOperationResult.PermissionDenied -> R.string.custom_font_error_permission_denied
+        is FontOperationResult.FrameworkFailure -> frameworkFontErrorMessage(result.errorCode, fallback)
+        FontOperationResult.RequestFailed -> fallback
+        FontOperationResult.Success -> error("Expected an unsuccessful font operation")
+    }
+}
+
+private fun frameworkFontErrorMessage(errorCode: Int, fallback: Int): Int {
     return when (errorCode) {
         FontManager.RESULT_ERROR_FAILED_TO_WRITE_FONT_FILE ->
             R.string.custom_font_error_storage
@@ -346,12 +351,16 @@ private fun fontOperationErrorMessage(errorCode: Int): Int {
         FontManager.RESULT_ERROR_FAILED_UPDATE_CONFIG ->
             R.string.custom_font_error_update_config
         FontManager.RESULT_ERROR_FONT_UPDATER_DISABLED ->
-            R.string.custom_font_error_unsupported
+            R.string.custom_font_error_updater_unavailable
+        FontManager.RESULT_ERROR_FONT_UPDATER_SAFE_MODE ->
+            R.string.custom_font_error_safe_mode
+        FontManager.RESULT_ERROR_FS_VERITY_UNSUPPORTED ->
+            R.string.custom_font_error_verity_unavailable
         FontManager.RESULT_ERROR_VERSION_MISMATCH ->
             R.string.custom_font_error_version_changed
         FontManager.RESULT_ERROR_FONT_NOT_FOUND ->
             R.string.custom_font_error_not_found
-        else -> R.string.custom_font_error_rejected
+        else -> fallback
     }
 }
 

@@ -52,7 +52,7 @@
     <string name="custom_font_file_invalid">请选择 TTF、OTF 或 ZIP 文件</string>
     <string name="custom_font_archive_no_fonts">压缩包中没有可用的字体</string>
     <string name="custom_font_archive_invalid">无法读取此 ZIP 压缩包</string>
-    <string name="custom_font_archive_too_large">压缩包中的字体过多或体积过大</string>
+    <string name="custom_font_import_too_large">导入内容的大小或项目数量超出限制</string>
     <string name="custom_font_import_failed">无法导入此文件</string>
     <string name="custom_font_apply_success">字体已应用</string>
     <string name="custom_font_restore_success">已恢复默认字体</string>
@@ -62,10 +62,15 @@
     <string name="custom_font_error_invalid_name">字体缺少有效的内部名称。</string>
     <string name="custom_font_error_older_version">旧版本字体无法替换已安装的较新版本。</string>
     <string name="custom_font_error_update_config">无法更新系统字体配置。</string>
-    <string name="custom_font_error_unsupported">当前内核不支持自定义字体。</string>
+    <string name="custom_font_error_updater_unavailable">此设备无法更新系统字体。</string>
+    <string name="custom_font_error_safe_mode">安全模式下无法使用自定义字体。</string>
+    <string name="custom_font_error_verity_unavailable">此设备的字体存储不支持所需的完整性保护。</string>
     <string name="custom_font_error_version_changed">字体配置已变化，请重试。</string>
-    <string name="custom_font_error_not_found">所选字体文件已不存在。</string>
-    <string name="custom_font_error_rejected">系统拒绝了此字体。</string>
+    <string name="custom_font_error_not_found">系统找不到请求的字体。</string>
+    <string name="custom_font_error_unreadable_file">无法打开所选字体文件，请重新导入。</string>
+    <string name="custom_font_error_permission_denied">系统不允许设置应用更改字体。</string>
+    <string name="custom_font_apply_failed">无法应用所选字体。</string>
+    <string name="custom_font_restore_failed">无法恢复默认字体。</string>
     <string name="custom_font_footer">新启动的应用会使用此字体。重启设备后可更新所有界面。</string>
     <string name="interface_settings_category_icons">系统图标</string>
     <string name="system_small_icons_title">系统小图标</string>

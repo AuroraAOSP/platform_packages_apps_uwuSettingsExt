@@ -55,7 +55,7 @@
     <string name="custom_font_file_invalid">Choose a TTF, OTF, or ZIP file</string>
     <string name="custom_font_archive_no_fonts">No valid fonts were found in this archive</string>
     <string name="custom_font_archive_invalid">This ZIP archive could not be read</string>
-    <string name="custom_font_archive_too_large">This archive contains too many fonts or is too large</string>
+    <string name="custom_font_import_too_large">This import exceeds the size or item limit</string>
     <string name="custom_font_import_failed">Could not import this file</string>
     <string name="custom_font_apply_success">Font applied</string>
     <string name="custom_font_restore_success">Default font restored</string>
@@ -65,10 +65,15 @@
     <string name="custom_font_error_invalid_name">The font does not contain a valid internal name.</string>
     <string name="custom_font_error_older_version">An older font version cannot replace the installed version.</string>
     <string name="custom_font_error_update_config">The system font configuration could not be updated.</string>
-    <string name="custom_font_error_unsupported">Custom fonts are not supported by this kernel.</string>
+    <string name="custom_font_error_updater_unavailable">System font updates are unavailable on this device.</string>
+    <string name="custom_font_error_safe_mode">Custom fonts are unavailable in safe mode.</string>
+    <string name="custom_font_error_verity_unavailable">Font storage on this device lacks required integrity protection.</string>
     <string name="custom_font_error_version_changed">The font configuration changed. Try again.</string>
-    <string name="custom_font_error_not_found">The selected font file no longer exists.</string>
-    <string name="custom_font_error_rejected">The system rejected this font.</string>
+    <string name="custom_font_error_not_found">The system could not find the requested font.</string>
+    <string name="custom_font_error_unreadable_file">The selected font file could not be opened. Try importing it again.</string>
+    <string name="custom_font_error_permission_denied">The system did not allow Settings to change fonts.</string>
+    <string name="custom_font_apply_failed">Could not apply the selected font.</string>
+    <string name="custom_font_restore_failed">Could not restore the default font.</string>
     <string name="custom_font_footer">The font is applied to newly started apps. Restart the device to update every screen.</string>
     <string name="interface_settings_category_icons">System icons</string>
     <string name="system_small_icons_title">System small icons</string>

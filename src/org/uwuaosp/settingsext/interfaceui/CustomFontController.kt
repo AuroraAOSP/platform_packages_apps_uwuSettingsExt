@@ -25,6 +25,7 @@ import android.graphics.fonts.FontStyle
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
+import android.util.Log
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileInputStream
@@ -35,6 +36,7 @@ import java.nio.channels.FileChannel
 import java.util.Locale
 import java.util.zip.ZipException
 import java.util.zip.ZipInputStream
+import kotlinx.coroutines.CancellationException
 
 internal class CustomFontController(private val context: Context) {
     private val fontManager = context.getSystemService(FontManager::class.java)
@@ -65,9 +67,10 @@ internal class CustomFontController(private val context: Context) {
             ensureImportDirectory()
             val existingFiles = storedFontFiles()
             val existingBytes = existingFiles.sumOf(File::length)
-            context.contentResolver.openInputStream(uri)?.use { rawInput ->
+            val isArchive = context.contentResolver.openInputStream(uri)?.use { rawInput ->
                 val input = BufferedInputStream(rawInput)
-                if (isZip(input, sourceName)) {
+                val archive = isZip(input, sourceName)
+                if (archive) {
                     extractArchive(
                         input,
                         createdFiles,
@@ -85,12 +88,15 @@ internal class CustomFontController(private val context: Context) {
                         throw ImportLimitException()
                     }
                 }
+                archive
             } ?: return FontImportResult.Failed
 
             val importedFonts = createdFiles.mapNotNull(::inspectFont)
             val validFiles = importedFonts.mapTo(mutableSetOf()) { it.file }
             createdFiles.filterNot(validFiles::contains).forEach(File::delete)
-            if (importedFonts.isEmpty()) return FontImportResult.NoFonts
+            if (importedFonts.isEmpty()) {
+                return if (isArchive) FontImportResult.NoFonts else FontImportResult.InvalidFont
+            }
             val fonts = preparedFonts()
             FontImportResult.Success(fonts)
         } catch (_: ImportLimitException) {
@@ -106,24 +112,53 @@ internal class CustomFontController(private val context: Context) {
     }
 
     fun install(candidate: FontCandidate): FontOperationResult {
+        if (!candidate.file.isFile) return FontOperationResult.UnreadableFile
         if (!isPreparedFont(candidate.file)) return FontOperationResult.InvalidFile
-        val result =
-            ParcelFileDescriptor.open(candidate.file, ParcelFileDescriptor.MODE_READ_ONLY).use {
-                fontManager.installCustomFont(it)
-            }
-        if (result != FontManager.RESULT_SUCCESS) return FontOperationResult.Failed(result)
-
-        preferences.edit().putString(KEY_DISPLAY_NAME, candidate.displayName).apply()
-        return FontOperationResult.Success(candidate.displayName)
+        val descriptor = try {
+            ParcelFileDescriptor.open(candidate.file, ParcelFileDescriptor.MODE_READ_ONLY)
+        } catch (e: IOException) {
+            Log.w(TAG, "Could not open prepared font: ${e.javaClass.simpleName}")
+            return FontOperationResult.UnreadableFile
+        }
+        val result = descriptor.use { fd ->
+            requestFontOperation("install") { fontManager.installCustomFont(fd) }
+        }
+        if (result == FontOperationResult.Success) {
+            preferences.edit().putString(KEY_DISPLAY_NAME, candidate.displayName).apply()
+        }
+        return result
     }
 
-    fun restoreDefault(): Int {
-        val result = fontManager.clearCustomFont()
-        if (result == FontManager.RESULT_SUCCESS) {
+    fun restoreDefault(): FontOperationResult {
+        val result = requestFontOperation("restore") { fontManager.clearCustomFont() }
+        if (result == FontOperationResult.Success) {
             preferences.edit().remove(KEY_DISPLAY_NAME).apply()
             discardImportedFonts()
         }
         return result
+    }
+
+    private inline fun requestFontOperation(
+        operation: String,
+        request: () -> Int,
+    ): FontOperationResult {
+        return try {
+            val code = request()
+            if (code == FontManager.RESULT_SUCCESS) {
+                FontOperationResult.Success
+            } else {
+                Log.w(TAG, "Font $operation returned result $code")
+                FontOperationResult.FrameworkFailure(code)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: SecurityException) {
+            Log.w(TAG, "Font $operation denied by the system")
+            FontOperationResult.PermissionDenied
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Font $operation request failed: ${e.javaClass.simpleName}")
+            FontOperationResult.RequestFailed
+        }
     }
 
     private fun extractArchive(
@@ -191,8 +226,7 @@ internal class CustomFontController(private val context: Context) {
 
     private fun isPreparedFont(file: File): Boolean {
         return runCatching {
-                file.isFile &&
-                    file.canonicalPath.startsWith(importDirectory.canonicalPath + File.separator) &&
+                file.canonicalPath.startsWith(importDirectory.canonicalPath + File.separator) &&
                     inspectFont(file) != null
             }
             .getOrDefault(false)
@@ -294,6 +328,7 @@ internal class CustomFontController(private val context: Context) {
     private class ImportLimitException : IOException()
 
     private companion object {
+        const val TAG = "CustomFontController"
         const val PREFERENCES = "custom_font"
         const val KEY_DISPLAY_NAME = "display_name"
         const val IMPORT_DIRECTORY = "CustomTTF"
@@ -328,6 +363,8 @@ internal sealed interface FontImportResult {
 
     object UnsupportedFile : FontImportResult
 
+    object InvalidFont : FontImportResult
+
     object NoFonts : FontImportResult
 
     object InvalidArchive : FontImportResult
@@ -338,9 +375,15 @@ internal sealed interface FontImportResult {
 }
 
 internal sealed interface FontOperationResult {
-    data class Success(val displayName: String) : FontOperationResult
+    object Success : FontOperationResult
 
-    data class Failed(val errorCode: Int) : FontOperationResult
+    data class FrameworkFailure(val errorCode: Int) : FontOperationResult
 
     object InvalidFile : FontOperationResult
+
+    object UnreadableFile : FontOperationResult
+
+    object PermissionDenied : FontOperationResult
+
+    object RequestFailed : FontOperationResult
 }
