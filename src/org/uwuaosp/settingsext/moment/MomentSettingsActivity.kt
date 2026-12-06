@@ -151,6 +151,17 @@ private fun MomentSettingsScreen(lifecycle: Lifecycle, onNavigateUp: () -> Unit)
             }
         }
 
+        SettingsSection(title = stringResource(R.string.moment_arc_gesture_size_title)) {
+            item {
+                PreferenceRow(
+                    title = stringResource(R.string.moment_arc_gesture_size_title),
+                    summary = stringResource(R.string.moment_arc_gesture_size_entry_summary),
+                    onClick = {
+                        context.startActivity(Intent(context, MomentArcGestureSizeActivity::class.java))
+                    },
+                )
+            }
+        }
         Spacer(modifier = Modifier.height(8.dp))
         SettingsSection(title = stringResource(R.string.moment_notification_section)) {
             item {

@@ -144,6 +144,14 @@
     <string name="moment_enabled_title">启用 Moment</string>
     <string name="moment_compact_collection_tutorial_title">多个 Compact 共享收纳</string>
     <string name="moment_compact_collection_tutorial_description">三个 Compact 共用一个贴边把手。点击把手展开整组，单独拖出一张卡片后，其余卡片会自动补位</string>
+    <string name="moment_arc_gesture_size_title">手势触发区域</string>
+    <string name="moment_arc_gesture_size_entry_summary">调整左右下角的手势触发区域</string>
+    <string name="moment_arc_gesture_size_summary">页面左右下角的高亮区域表示实际触发大小，两侧同步调整，从下一次手势开始生效。</string>
+    <string name="moment_arc_gesture_width">触发区域宽度</string>
+    <string name="moment_arc_gesture_height">触发区域高度</string>
+    <string name="moment_arc_gesture_size_reset">恢复设备默认大小</string>
+    <string name="moment_arc_gesture_size_preview">左右下角的手势触发区域</string>
+    <string name="moment_arc_gesture_size_save_failed">无法保存手势触发区域大小</string>
     <string name="moment_nav_handle_double_tap_title">双击进入 Moment</string>
     <string name="moment_nav_handle_double_tap_summary">双击导航栏小白条进入 Compact</string>
     <string name="moment_nav_handle_double_tap_description">双击导航栏小白条，将当前应用转换为 Compact；点击预览可恢复普通小窗。在主屏幕上双击时，会打开全部应用</string>

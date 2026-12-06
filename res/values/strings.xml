@@ -147,6 +147,14 @@
     <string name="moment_enabled_title">Enable Moment</string>
     <string name="moment_compact_collection_tutorial_title">Shared Compact collection</string>
     <string name="moment_compact_collection_tutorial_description">Stash three Compacts behind one edge handle. Tap the handle to reveal the group, then drag one card out; the remaining cards automatically fill the space</string>
+    <string name="moment_arc_gesture_size_title">Gesture trigger area</string>
+    <string name="moment_arc_gesture_size_entry_summary">Adjust the trigger area at both bottom corners</string>
+    <string name="moment_arc_gesture_size_summary">The highlighted areas at the bottom corners show the trigger size. Both sides change together. Changes apply to the next gesture.</string>
+    <string name="moment_arc_gesture_width">Trigger width</string>
+    <string name="moment_arc_gesture_height">Trigger height</string>
+    <string name="moment_arc_gesture_size_reset">Restore device default size</string>
+    <string name="moment_arc_gesture_size_preview">Gesture trigger areas at both bottom corners</string>
+    <string name="moment_arc_gesture_size_save_failed">Could not save the gesture trigger size</string>
     <string name="moment_nav_handle_double_tap_title">Double tap for Moment</string>
     <string name="moment_nav_handle_double_tap_summary">Enter Compact by double-tapping the navigation handle</string>
     <string name="moment_nav_handle_double_tap_description">Double-tap the navigation handle to turn the current app into Compact; tap the preview to restore a regular floating window. From the Home screen, double-tap to open all apps</string>

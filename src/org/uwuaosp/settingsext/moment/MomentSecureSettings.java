@@ -19,6 +19,8 @@ package org.uwuaosp.settingsext.moment;
 import android.content.Context;
 import android.provider.Settings;
 
+import com.android.internal.policy.MomentArcGestureConfig;
+
 import org.uwuaosp.settingsext.util.SettingsUtils;
 
 import java.util.Arrays;
@@ -87,6 +89,43 @@ public final class MomentSecureSettings {
     public static boolean isArcGestureEnabled(Context context, boolean defaultValue) {
         return SettingsUtils.getSecureBoolean(
                 context, Settings.Secure.MOMENT_ARC_GESTURE_ENABLED, defaultValue);
+    }
+
+    public static int getArcGestureWidthDp(Context context) {
+        return MomentArcGestureConfig.getWidthDp(context, context.getUserId());
+    }
+
+    public static int getArcGestureHeightDp(Context context) {
+        return MomentArcGestureConfig.getHeightDp(context, context.getUserId());
+    }
+
+    public static boolean setArcGestureWidthDp(Context context, int width) {
+        final int value = Math.max(MomentArcGestureConfig.MIN_WIDTH_DP,
+                Math.min(MomentArcGestureConfig.MAX_WIDTH_DP, width));
+        return Settings.Secure.putInt(context.getContentResolver(),
+                Settings.Secure.MOMENT_ARC_GESTURE_WIDTH, value);
+    }
+
+    public static boolean setArcGestureHeightDp(Context context, int height) {
+        final int value = Math.max(MomentArcGestureConfig.MIN_HEIGHT_DP,
+                Math.min(MomentArcGestureConfig.MAX_HEIGHT_DP, height));
+        return Settings.Secure.putInt(context.getContentResolver(),
+                Settings.Secure.MOMENT_ARC_GESTURE_HEIGHT, value);
+    }
+
+    public static boolean hasCustomArcGestureSize(Context context) {
+        return Settings.Secure.getString(context.getContentResolver(),
+                Settings.Secure.MOMENT_ARC_GESTURE_WIDTH) != null
+                || Settings.Secure.getString(context.getContentResolver(),
+                        Settings.Secure.MOMENT_ARC_GESTURE_HEIGHT) != null;
+    }
+
+    public static boolean resetArcGestureSize(Context context) {
+        final boolean widthReset = Settings.Secure.putString(context.getContentResolver(),
+                Settings.Secure.MOMENT_ARC_GESTURE_WIDTH, null);
+        final boolean heightReset = Settings.Secure.putString(context.getContentResolver(),
+                Settings.Secure.MOMENT_ARC_GESTURE_HEIGHT, null);
+        return widthReset && heightReset;
     }
 
     public static void setNavHandleDoubleTapEnabled(Context context, boolean enabled) {

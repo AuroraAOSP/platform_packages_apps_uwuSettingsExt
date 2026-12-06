@@ -84,6 +84,11 @@
             android:name=".moment.MomentAppJumpSourceAppsActivity"
             android:exported="false"
             android:label="@string/moment_app_jump_source_apps_title" />
+         
+         <activity		
+            android:name=".moment.MomentArcGestureSizeActivity"
+            android:exported="false"
+            android:label="@string/moment_arc_gesture_size_title" />
 
         <activity
             android:name=".moment.NavHandleDoubleTapSettingsActivity"
