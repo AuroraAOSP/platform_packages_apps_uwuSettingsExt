@@ -25,6 +25,7 @@
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <uses-permission android:name="android.permission.CHANGE_OVERLAY_PACKAGES" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.UPDATE_FONTS" />
 
     <application
@@ -124,6 +125,13 @@
             android:name=".lyric.LyricSettingsActivity"
             android:exported="false"
             android:label="@string/lyric_settings_title" />
+        <receiver
+            android:name=".interfaceui.PuiSystemIconRestoreReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>
