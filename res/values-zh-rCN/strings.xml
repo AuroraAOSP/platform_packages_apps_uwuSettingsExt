@@ -17,6 +17,16 @@
 -->
 <resources>
     <string name="app_name">uwuAOSP 扩展功能</string>
+    <string name="aurora_settings_title">AuroraAOSP</string>
+    <string name="aurora_settings_category_prism">主题与 Prism</string>
+    <string name="aurora_settings_category_lockscreen">锁屏与壁纸</string>
+    <string name="aurora_settings_category_controls">系统交互</string>
+    <string name="aurora_lockscreen_editor_title">锁屏编辑</string>
+    <string name="aurora_lockscreen_editor_summary">表盘样式、字形液态玻璃、连贯时钟、字体颜色与边距全套自定义</string>
+    <string name="aurora_volume_panel_title">音量面板自定义</string>
+    <string name="aurora_volume_panel_summary">音量面板样式、布局与 Prism 材质</string>
+    <string name="aurora_power_menu_title">电源菜单自定义</string>
+    <string name="aurora_power_menu_summary">电源菜单样式、布局与 Prism 材质</string>
     <string name="settings_ext_category_system_interface">系统与界面</string>
     <string name="settings_ext_category_privacy_security">隐私与安全</string>
     <string name="settings_ext_category_intelligence">智能功能</string>
@@ -340,4 +350,26 @@
         <item quantity="other">已排除 %d 个应用</item>
     </plurals>
 
+    <string name="hide_applist_category">隐藏应用列表</string>
+    <string name="hide_applist_title">对其它应用隐藏的应用</string>
+    <string name="hide_applist_empty">未选择应用</string>
+    <string name="hide_applist_footer">所选应用会从其它应用的包查询中隐藏。系统应用、默认桌面和该应用自身不受影响。更改名单后请重新启动相关应用。</string>
+    <plurals name="hide_applist_count">
+        <item quantity="other">%1$d 已隐藏应用</item>
+    </plurals>
+    <string name="hide_developer_status_category">隐藏开发者状态</string>
+    <string name="hide_developer_status_title">隐藏开发者状态的应用</string>
+    <string name="hide_developer_status_empty">未选择应用</string>
+    <string name="hide_developer_status_footer">所选应用会将 USB 调试和开发者选项视为关闭。不改动 Keybox 或 PIF。更改名单后请重新启动相关应用。</string>
+    <plurals name="hide_developer_status_count">
+        <item quantity="other">已选择 %d 个应用</item>
+    </plurals>
+
+
+    <string name="moment_aspect_ratio_title">小窗比例</string>
+    <string name="moment_aspect_ratio_device">设备比例</string>
+    <string name="moment_aspect_ratio_fixed">16:9</string>
+    <string name="settings_ext_appearance_category">外观</string>
+    <string name="settings_ext_appearance_follow_title">跟随系统配色</string>
+    <string name="settings_ext_appearance_follow_summary">Prism 页面使用系统配色角色；主题包若明确声明自己的配色则优先。</string>
 </resources>

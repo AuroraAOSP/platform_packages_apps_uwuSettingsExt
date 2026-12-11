@@ -47,7 +47,6 @@ private fun ExternalDesktopSettingsScreen(onNavigateUp: () -> Unit) {
     var allowScrcpyVirtualDisplay by remember {
         mutableStateOf(ExternalDesktopSecureSettings.allowScrcpyVirtualDisplay(context))
     }
-
     SettingsScaffold(
         title = stringResource(R.string.external_desktop_title),
         showBackButton = true,
@@ -68,6 +67,18 @@ private fun ExternalDesktopSettingsScreen(onNavigateUp: () -> Unit) {
         )
 
         SettingsSection(title = stringResource(R.string.external_desktop_behavior_category)) {
+            item {
+                DexFeatureSwitch(ExternalDesktopSecureSettings.DEX_TOUCHPAD,
+                    R.string.aurora_dex_touchpad_title, R.string.aurora_dex_touchpad_summary, enabled)
+            }
+            item {
+                DexFeatureSwitch(ExternalDesktopSecureSettings.DEX_LAUNCHPAD,
+                    R.string.aurora_dex_launchpad_title, R.string.aurora_dex_launchpad_summary, enabled)
+            }
+            item {
+                DexFeatureSwitch(ExternalDesktopSecureSettings.DEX_CONTROLS,
+                    R.string.aurora_dex_controls_title, R.string.aurora_dex_controls_summary, enabled)
+            }
             item {
                 SwitchPreferenceRow(
                     title = stringResource(R.string.external_desktop_blank_internal_title),
@@ -97,4 +108,22 @@ private fun ExternalDesktopSettingsScreen(onNavigateUp: () -> Unit) {
         Spacer(modifier = Modifier.height(12.dp))
         SettingsFooter(stringResource(R.string.external_desktop_footer))
     }
+}
+
+@Composable
+private fun DexFeatureSwitch(setting: String, title: Int, summary: Int, enabled: Boolean) {
+    val context = LocalContext.current
+    var checked by remember(setting) {
+        mutableStateOf(ExternalDesktopSecureSettings.isDexFeatureEnabled(context, setting))
+    }
+    SwitchPreferenceRow(
+        title = stringResource(title),
+        summary = stringResource(summary),
+        checked = checked,
+        enabled = enabled,
+        onCheckedChange = { value ->
+            ExternalDesktopSecureSettings.setDexFeatureEnabled(context, setting, value)
+            checked = ExternalDesktopSecureSettings.isDexFeatureEnabled(context, setting)
+        },
+    )
 }

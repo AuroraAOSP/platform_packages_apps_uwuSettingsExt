@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_dex_touchpad_title">Desktop touchpad</string>
+    <string name="aurora_dex_touchpad_summary">Use the phone as a touchpad for the connected desktop</string>
+    <string name="aurora_dex_launchpad_title">Desktop Launchpad</string>
+    <string name="aurora_dex_launchpad_summary">Open the full-screen app grid from the external taskbar</string>
+    <string name="aurora_dex_controls_title">Desktop controls</string>
+    <string name="aurora_dex_controls_summary">Open a control panel on the connected desktop</string>
+</resources>

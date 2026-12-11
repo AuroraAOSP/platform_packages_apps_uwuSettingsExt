@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="depth_wallpaper_title">深度壁纸</string>
+    <string name="depth_wallpaper_entry_title">深度壁纸</string>
+    <string name="depth_wallpaper_entry_summary">抠出人像主体，让锁屏时钟藏到人物后面</string>
+    <string name="depth_wallpaper_category_source">图片</string>
+    <string name="depth_wallpaper_category_status">预览与应用</string>
+    <string name="depth_wallpaper_pick_title">选择一张照片</string>
+    <string name="depth_wallpaper_pick_summary">从相册里选人像照片，自动抠出主体</string>
+    <string name="depth_wallpaper_auto_title">壁纸变化时自动抠图</string>
+    <string name="depth_wallpaper_auto_summary">换壁纸后自动重新生成主体</string>
+    <string name="depth_wallpaper_preview_empty">还没有生成主体</string>
+    <string name="depth_wallpaper_progress">正在抠图，首次运行需要几十秒…</string>
+    <string name="depth_wallpaper_state_applied">已应用：%1$s</string>
+    <string name="depth_wallpaper_state_idle">尚未应用</string>
+    <string name="depth_wallpaper_apply_title">应用</string>
+    <string name="depth_wallpaper_apply_summary">保存主体并打开深度壁纸</string>
+    <string name="depth_wallpaper_undo_title">撤销</string>
+    <string name="depth_wallpaper_undo_summary">关闭深度壁纸并删除已保存的主体</string>
+    <string name="depth_wallpaper_error_no_subject">没有识别到主体，换一张人像明显的照片</string>
+    <string name="depth_wallpaper_error_save">保存主体失败</string>
+    <string name="depth_wallpaper_error_wallpaper">无法写入系统壁纸，请检查存储空间与壁纸服务状态。</string>
+</resources>

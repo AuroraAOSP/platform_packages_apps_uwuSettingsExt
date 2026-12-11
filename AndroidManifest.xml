@@ -22,10 +22,18 @@
     <uses-permission android:name="android.permission.ACCESS_SHORTCUTS" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
     <uses-permission android:name="android.permission.READ_LOGS" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <!-- Depth wallpaper keeps a copy of the wallpaper it replaces so "撤销" can put it back;
+         reading it back needs the platform's wallpaper-read permission. -->
+    <uses-permission android:name="android.permission.READ_WALLPAPER_INTERNAL" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="com.android.systemui.permission.CONFIGURE_KEYGUARD_WIDGETS" />
+    <uses-permission android:name="com.android.systemui.permission.CONFIGURE_LOCK_SCREEN_CLOCK" />
     <uses-permission android:name="android.permission.CHANGE_OVERLAY_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_FONTS" />
+
+    <uses-permission android:name="org.prismengine.permission.READ_ACTIVE_THEME" />
 
     <application
         android:allowBackup="false"
@@ -46,9 +54,24 @@
         </activity>
 
         <activity
+            android:name=".AuroraSettingsActivity"
+            android:exported="true"
+            android:label="@string/aurora_settings_title" />
+
+        <activity
             android:name=".interfaceui.InterfaceSettingsActivity"
             android:exported="false"
             android:label="@string/interface_settings_title" />
+
+        <activity
+            android:name=".volumepanel.VolumePanelSettingsActivity"
+            android:exported="true"
+            android:label="音量面板自定义" />
+
+        <activity
+            android:name=".powermenu.PowerMenuSettingsActivity"
+            android:exported="true"
+            android:label="电源菜单自定义" />
 
         <activity
             android:name=".interfaceui.CustomFontActivity"
@@ -59,6 +82,40 @@
             android:name=".externaldesktop.ExternalDesktopSettingsActivity"
             android:exported="false"
             android:label="@string/external_desktop_title" />
+
+        <activity
+            android:name=".depthwallpaper.DepthWallpaperActivity"
+            android:exported="false"
+            android:label="@string/depth_wallpaper_title" />
+
+        <service
+            android:name=".depthwallpaper.WallpaperSubjectExtractorService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.EXTRACT_DEPTH_SUBJECT_NOW" />
+                <action android:name="android.intent.action.WALLPAPER_CHANGED" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".lockscreen.LockscreenEditorActivity"
+            android:exported="true"
+            android:label="锁屏编辑" />
+
+        <activity
+            android:name=".lockscreen.LockscreenClockPreviewActivity"
+            android:exported="true"
+            android:label="@string/clock_preview_title" />
+
+        <activity
+            android:name=".weather.LockscreenWeatherSettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_ext_weather_title" />
+
+        <activity
+            android:name=".aod.AodWallpaperSettingsActivity"
+            android:exported="false"
+            android:label="@string/aod_wallpaper_title" />
 
         <activity
             android:name=".background.BackgroundManagementActivity"

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_ext_prism_studio_title">Prism Studio</string>
+    <string name="settings_ext_prism_studio_summary">主题、布局与系统外观</string>
+</resources>

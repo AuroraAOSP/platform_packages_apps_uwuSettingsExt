@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_dex_touchpad_title">桌面触控板</string>
+    <string name="aurora_dex_touchpad_summary">将手机用作外接桌面的触控板</string>
+    <string name="aurora_dex_launchpad_title">桌面启动台</string>
+    <string name="aurora_dex_launchpad_summary">从外接桌面的任务栏打开全屏应用列表</string>
+    <string name="aurora_dex_controls_title">桌面控制面板</string>
+    <string name="aurora_dex_controls_summary">在外接桌面上打开独立控制面板</string>
+</resources>

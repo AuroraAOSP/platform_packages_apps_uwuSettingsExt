@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clock_preview_title">锁屏时钟样式</string>
+    <string name="clock_preview_apply">应用此样式</string>
+    <string name="clock_preview_applied">已应用</string>
+    <string name="clock_preview_browse_all">浏览全部 94 套时钟</string>
+    <string name="clock_preview_liquid_glass_title">时钟字形液态玻璃</string>
+    <string name="clock_preview_liquid_glass_summary">为锁屏时钟字形启用 Kyant0 光学液态玻璃折射（可独立关闭）</string>
+    <string name="clock_preview_album_art_title">专辑封面取色</string>
+    <string name="clock_preview_album_art_summary">播放媒体时时钟颜色跟随专辑封面</string>
+    <string name="clock_preview_weather_title">时钟内显示天气</string>
+    <string name="clock_preview_weather_summary">在自定义锁屏时钟中显示天气信息</string>
+    <string name="clock_preview_color_mode_title">时钟配色模式</string>
+    <string name="clock_preview_gradient_title">启用渐变色</string>
+    <string name="clock_preview_gradient_summary">为锁屏时钟文本启用线性渐变</string>
+    <string name="clock_preview_custom_color_title">自定义时钟颜色</string>
+    <string name="clock_preview_size_title">时钟缩放比例</string>
+    <string name="clock_preview_opacity_title">时钟不透明度</string>
+    <string name="clock_preview_aod_anim_title">息屏时钟过渡动画</string>
+    <string name="clock_preview_wobble_title">充电弹性抖动</string>
+    <string name="clock_preview_margin_top_title">顶部边距</string>
+    <string name="clock_preview_margin_start_title">水平偏移</string>
+    <string-array name="clock_preview_color_mode_entries">
+        <item>默认 / 跟随壁纸</item>
+        <item>系统强调色</item>
+        <item>自定义颜色</item>
+    </string-array>
+    <string-array name="clock_preview_color_mode_values">
+        <item>default</item>
+        <item>accent</item>
+        <item>custom</item>
+    </string-array>
+</resources>

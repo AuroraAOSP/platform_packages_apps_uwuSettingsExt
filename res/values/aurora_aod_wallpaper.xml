@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aod_wallpaper_entry_title">Ambient AOD wallpaper</string>
+    <string name="aod_wallpaper_entry_summary">Show wallpaper on Always-On Display with Prism motion controls</string>
+    <string name="aod_wallpaper_title">Ambient AOD wallpaper</string>
+    <string name="aod_wallpaper_category_main">General</string>
+    <string name="aod_wallpaper_category_tuning">Display &amp; timeout</string>
+    <string name="aod_wallpaper_enable_title">Show wallpaper in AOD</string>
+    <string name="aod_wallpaper_enable_summary">Keep lock-screen wallpaper visible in Always-On Display; timeout, scrim and floor follow the active Prism theme</string>
+    <string name="aod_wallpaper_dim_title">Dark backdrop scrim</string>
+    <string name="aod_wallpaper_dim_summary">Apply a translucent dark scrim behind the AOD clock for contrast</string>
+    <string name="aod_wallpaper_gain_title">Raise AOD brightness floor</string>
+    <string name="aod_wallpaper_gain_summary">Keep minimum panel brightness at the theme floor (default 0.025) during visible AOD</string>
+</resources>

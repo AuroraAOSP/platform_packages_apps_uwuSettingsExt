@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_ext_weather_title">锁屏天气</string>
+    <string name="settings_ext_weather_entry_title">锁屏天气</string>
+    <string name="settings_ext_weather_entry_summary">开关、显示内容与天气数据源</string>
+    <string name="settings_ext_weather_category_source">数据源</string>
+    <string name="settings_ext_weather_category_content">显示内容</string>
+    <string name="settings_ext_weather_category_clock">时钟</string>
+    <string name="settings_ext_weather_master_title">在锁屏显示天气</string>
+    <string name="settings_ext_weather_master_summary">关闭后锁屏不再显示任何天气信息</string>
+    <string name="settings_ext_weather_provider_title">天气数据源</string>
+    <string name="settings_ext_weather_provider_summary">选择城市与更新方式</string>
+    <string name="settings_ext_weather_no_provider">未检测到 OmniJaws 天气数据源</string>
+    <string name="settings_ext_weather_provider_open_failed">无法打开天气数据源设置</string>
+    <string name="settings_ext_weather_city_title">显示城市名称</string>
+    <string name="settings_ext_weather_city_summary">在温度后面附加当前城市</string>
+    <string name="settings_ext_weather_text_title">显示天气文字</string>
+    <string name="settings_ext_weather_text_summary">显示天气状况描述</string>
+    <string name="settings_ext_weather_wind_title">显示风力</string>
+    <string name="settings_ext_weather_humidity_title">显示湿度</string>
+    <string name="settings_ext_weather_custom_clock_title">自定义时钟也显示天气</string>
+    <string name="settings_ext_weather_custom_clock_summary">仅在启用自定义锁屏时钟样式时生效</string>
+</resources>

@@ -21,20 +21,28 @@ android_app {
         "src/**/*.java",
         "src/**/*.kt",
     ],
-    resource_dirs: ["res"],
+    resource_dirs: [
+        "res",
+        "res-clock-preview",
+    ],
+    asset_dirs: ["assets"],
     manifest: "AndroidManifest.xml",
 
     platform_apis: true,
     system_ext_specific: true,
     certificate: "platform",
     privileged: true,
-    required: ["privapp_whitelist_org.uwuaosp.settingsext"],
+    required: [
+        "privapp_whitelist_org.uwuaosp.settingsext",
+        "PenguinDex",
+    ],
 
     static_libs: [
         "androidx.activity_activity",
         "androidx.activity_activity-compose",
         "androidx.compose.foundation_foundation",
         "androidx.compose.foundation_foundation-layout",
+        "aurora_prism_runtime",
         "androidx.compose.material3_material3",
         "androidx.compose.material_material-icons-extended",
         "androidx.compose.runtime_runtime",
@@ -43,13 +51,23 @@ android_app {
         "androidx.core_core-ktx",
         "kotlin-stdlib",
         "androidx.preference_preference",
+        "androidx.viewpager_viewpager",
         "com.google.android.material_material",
         "kotlinx_coroutines",
         "kotlinx_coroutines_android",
         "SettingsLib",
         "lottie_compose",
         "uwuComposeSettingsLib",
+        "tensorflowlite_java",
+        "tflite_support_java",
     ],
+
+    jni_libs: [
+        "libtensorflowlite_jni",
+    ],
+
+    // .tflite assets must stay uncompressed: TFLite mmaps them from the APK.
+    aaptflags: ["-0 .tflite"],
 
     kotlincflags: ["-Xjvm-default=all"],
 

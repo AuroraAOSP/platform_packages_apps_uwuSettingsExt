@@ -47,6 +47,9 @@ import org.uwuaosp.compose.widget.app.AppListScaffold
 import org.uwuaosp.compose.widget.preference.SettingsSectionHeader
 import org.uwuaosp.settingsext.R
 import org.uwuaosp.settingsext.SettingsExtTheme
+import android.app.ActivityManager
+import org.uwuaosp.settingsext.attestation.HideAppListSecureSettings
+import org.uwuaosp.settingsext.attestation.HideDeveloperStatusSecureSettings
 import org.uwuaosp.settingsext.attestation.KeyAttestationSecureSettings
 import org.uwuaosp.settingsext.moment.MomentSecureSettings
 import org.uwuaosp.settingsext.smartsuggestions.SmartSuggestionsSecureSettings
@@ -60,6 +63,8 @@ class AppSelectionActivity : ComponentActivity() {
         const val EXTRA_RESULT_LABEL = "result_label"
         const val SELECTION_MODE_KEYBOX_EXCLUSION = "keybox_exclusion"
         const val SELECTION_MODE_MOMENT_APP_JUMP = "moment_app_jump"
+        const val SELECTION_MODE_HIDE_DEVELOPER_STATUS = "hide_developer_status"
+        const val SELECTION_MODE_HIDE_APPLIST = "hide_applist"
         const val SELECTION_MODE_MUSIC_SUGGESTION = "music_suggestion"
         const val SELECTION_MODE_SINGLE_APP = "single_app"
     }
@@ -113,8 +118,11 @@ private fun AppSelectionScreen(
     onSingleAppSelected: (AppPickerEntry) -> Unit,
 ) {
     val context = LocalContext.current
-    val multiple = mode == AppSelectionActivity.SELECTION_MODE_KEYBOX_EXCLUSION ||
-        mode == AppSelectionActivity.SELECTION_MODE_MOMENT_APP_JUMP
+    val multiple =
+        mode == AppSelectionActivity.SELECTION_MODE_KEYBOX_EXCLUSION ||
+            mode == AppSelectionActivity.SELECTION_MODE_MOMENT_APP_JUMP ||
+            mode == AppSelectionActivity.SELECTION_MODE_HIDE_DEVELOPER_STATUS ||
+            mode == AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST
     var apps by remember { mutableStateOf<List<AppPickerEntry>>(emptyList()) }
     var selectedPackages by remember {
         mutableStateOf(
@@ -123,6 +131,10 @@ private fun AppSelectionScreen(
                     KeyAttestationSecureSettings.getExcludedPackages(context).toSet()
                 AppSelectionActivity.SELECTION_MODE_MOMENT_APP_JUMP ->
                     MomentSecureSettings.getAppJumpSourcePackages(context).toSet()
+                AppSelectionActivity.SELECTION_MODE_HIDE_DEVELOPER_STATUS ->
+                    HideDeveloperStatusSecureSettings.getPackages(context).toSet()
+                AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST ->
+                    HideAppListSecureSettings.getPackages(context).toSet()
                 AppSelectionActivity.SELECTION_MODE_MUSIC_SUGGESTION ->
                     setOf(
                         SmartSuggestionsSecureSettings.getMusicPackage(
@@ -145,7 +157,9 @@ private fun AppSelectionScreen(
         loadFailed = false
         runCatching {
                 withContext(Dispatchers.IO) {
-                    if (mode == AppSelectionActivity.SELECTION_MODE_KEYBOX_EXCLUSION) {
+                    if (mode == AppSelectionActivity.SELECTION_MODE_KEYBOX_EXCLUSION ||
+                        mode == AppSelectionActivity.SELECTION_MODE_HIDE_DEVELOPER_STATUS ||
+                        mode == AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST) {
                         loadInstalledApps(context)
                     } else {
                         loadLaunchableApps(context)
@@ -200,6 +214,10 @@ private fun AppSelectionScreen(
                     stringResource(R.string.key_attestation_excluded_apps_title)
                 AppSelectionActivity.SELECTION_MODE_MOMENT_APP_JUMP ->
                     stringResource(R.string.moment_app_jump_source_apps_title)
+                AppSelectionActivity.SELECTION_MODE_HIDE_DEVELOPER_STATUS ->
+                    stringResource(R.string.hide_developer_status_title)
+                AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST ->
+                    stringResource(R.string.hide_applist_title)
                 AppSelectionActivity.SELECTION_MODE_MUSIC_SUGGESTION ->
                     stringResource(R.string.switch_music_suggestion_title)
                 else -> stringResource(R.string.app_picker_title)
@@ -331,6 +349,33 @@ private fun saveMultipleSelection(context: Context, mode: String, packages: Set<
             KeyAttestationSecureSettings.setExcludedPackages(context, packages.toList())
         AppSelectionActivity.SELECTION_MODE_MOMENT_APP_JUMP ->
             MomentSecureSettings.setAppJumpSourcePackages(context, packages.toList())
+        AppSelectionActivity.SELECTION_MODE_HIDE_DEVELOPER_STATUS -> {
+            val previous =
+                HideDeveloperStatusSecureSettings.getPackages(context).toSet()
+            HideDeveloperStatusSecureSettings.setPackages(context, packages.toList())
+            val changed = (previous - packages) + (packages - previous)
+            val activityManager = context.getSystemService(ActivityManager::class.java) ?: return
+            for (packageName in changed) {
+                runCatching {
+                    activityManager.javaClass
+                        .getMethod("forceStopPackage", String::class.java)
+                        .invoke(activityManager, packageName)
+                }
+            }
+        }
+        AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST -> {
+            val previous = HideAppListSecureSettings.getPackages(context).toSet()
+            HideAppListSecureSettings.setPackages(context, packages.toList())
+            val changed = (previous - packages) + (packages - previous)
+            val activityManager = context.getSystemService(ActivityManager::class.java) ?: return
+            for (packageName in changed) {
+                runCatching {
+                    activityManager.javaClass
+                        .getMethod("forceStopPackage", String::class.java)
+                        .invoke(activityManager, packageName)
+                }
+            }
+        }
     }
 }
 

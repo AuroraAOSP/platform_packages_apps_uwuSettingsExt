@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aod_wallpaper_entry_title">全屏息屏壁纸</string>
+    <string name="aod_wallpaper_entry_summary">在息屏显示上保留壁纸，并与 Prism 主题动效参数联动</string>
+    <string name="aod_wallpaper_title">全屏息屏壁纸</string>
+    <string name="aod_wallpaper_category_main">总开关</string>
+    <string name="aod_wallpaper_category_tuning">显示与亮度</string>
+    <string name="aod_wallpaper_enable_title">息屏时显示壁纸</string>
+    <string name="aod_wallpaper_enable_summary">开启常亮息屏壁纸；自动黑屏时长、遮罩浓度与亮度下限跟随活动 Prism 主题</string>
+    <string name="aod_wallpaper_dim_title">深色背板遮罩</string>
+    <string name="aod_wallpaper_dim_summary">在息屏时钟后叠加深色半透明遮罩以保证可读性</string>
+    <string name="aod_wallpaper_gain_title">提高息屏面板亮度下限</string>
+    <string name="aod_wallpaper_gain_summary">在可见息屏期间保持面板亮度下限（默认 0.025）</string>
+</resources>

@@ -17,6 +17,16 @@
 -->
 <resources>
     <string name="app_name">uwuAOSP Extensions</string>
+    <string name="aurora_settings_title">AuroraAOSP</string>
+    <string name="aurora_settings_category_prism">Theme &amp; Prism</string>
+    <string name="aurora_settings_category_lockscreen">Lockscreen &amp; wallpaper</string>
+    <string name="aurora_settings_category_controls">System controls</string>
+    <string name="aurora_lockscreen_editor_title">Lockscreen editor</string>
+    <string name="aurora_lockscreen_editor_summary">Clock styles, liquid glass glyphs, continuous clock, colors and layout</string>
+    <string name="aurora_volume_panel_title">Volume panel customization</string>
+    <string name="aurora_volume_panel_summary">Volume panel style, layout and Prism material</string>
+    <string name="aurora_power_menu_title">Power menu customization</string>
+    <string name="aurora_power_menu_summary">Power menu style, actions and Prism material</string>
     <string name="settings_ext_category_system_interface">System &amp; interface</string>
     <string name="settings_ext_category_privacy_security">Privacy &amp; security</string>
     <string name="settings_ext_category_intelligence">Intelligence</string>
@@ -347,4 +357,26 @@
         <item quantity="other">%d excluded apps</item>
     </plurals>
 
+    <string name="hide_applist_category">Hide app list</string>
+    <string name="hide_applist_title">Apps hidden from other apps</string>
+    <string name="hide_applist_empty">No apps selected</string>
+    <string name="hide_applist_footer">Selected apps are hidden from package queries made by other apps. System apps, the default home and the app itself are exempt. Restart the target app after changing the list.</string>
+    <plurals name="hide_applist_count">
+        <item quantity="other">%1$d Apps hidden</item>
+    </plurals>
+    <string name="hide_developer_status_category">Hide developer status</string>
+    <string name="hide_developer_status_title">Apps that hide developer status</string>
+    <string name="hide_developer_status_empty">No apps selected</string>
+    <string name="hide_developer_status_footer">Selected apps see USB debugging and developer options as disabled. This does not change Keybox or PIF. Restart the app after changing the list.</string>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">%d app selected</item>
+        <item quantity="other">%d apps selected</item>
+    </plurals>
+
+    <string name="moment_aspect_ratio_title">Window aspect ratio</string>
+    <string name="moment_aspect_ratio_device">Device ratio</string>
+    <string name="moment_aspect_ratio_fixed">16:9</string>
+    <string name="settings_ext_appearance_category">Appearance</string>
+    <string name="settings_ext_appearance_follow_title">Follow system colours</string>
+    <string name="settings_ext_appearance_follow_summary">Prism pages use the system colour roles. A theme pack that declares its own palette still wins.</string>
 </resources>

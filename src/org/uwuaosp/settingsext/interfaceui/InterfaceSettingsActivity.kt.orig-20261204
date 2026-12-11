@@ -1,0 +1,180 @@
+/*
+ * Copyright (C) 2026 The uwuAOSP Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ */
+
+package org.uwuaosp.settingsext.interfaceui
+
+import android.content.Intent
+import android.database.ContentObserver
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import kotlinx.coroutines.launch
+import org.prismengine.core.BaselineMd3eArchetype
+import org.prismengine.core.NodeLabel
+import org.prismengine.core.PrismCollection
+import org.prismengine.core.PrismHost
+import org.prismengine.core.PrismNode
+import org.prismengine.core.PrismSection
+import org.prismengine.core.PrismShell
+import org.prismengine.runtime.PackSnapshot
+import org.prismengine.runtime.PrismThemePublication
+import org.prismengine.runtime.archetype
+import org.uwuaosp.settingsext.R
+import org.uwuaosp.settingsext.SettingsExtTheme
+import org.uwuaosp.settingsext.qsstyle.QSStyleSecureSettings
+
+class InterfaceSettingsActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent { SettingsExtTheme { InterfaceSettingsScreen(onNavigateUp = ::finish) } }
+    }
+}
+
+@Composable
+private fun InterfaceSettingsScreen(onNavigateUp: () -> Unit) {
+    val context = LocalContext.current
+    val controller = remember(context) { CustomFontController(context) }
+    val iconController = remember(context) { PuiSystemIconController(context) }
+    val scope = rememberCoroutineScope()
+    val resolver = context.contentResolver
+    var qsStyleCircular by remember(context) {
+        mutableStateOf(QSStyleSecureSettings.isCircular(context))
+    }
+    DisposableEffect(context) {
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) {
+                qsStyleCircular = QSStyleSecureSettings.isCircular(context)
+            }
+        }
+        resolver.registerContentObserver(
+            Settings.Secure.getUriFor(Settings.Secure.UWU_QS_STYLE), false, observer,
+        )
+        observer.onChange(false)
+        onDispose { resolver.unregisterContentObserver(observer) }
+    }
+    var activeFont by remember { mutableStateOf(controller.activeFontName()) }
+    var activeIconStyle by remember { mutableStateOf(iconController.activeStyle()) }
+    var iconOperationRunning by remember { mutableStateOf(false) }
+    val fontSettingsLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            activeFont = controller.activeFontName()
+        }
+
+    val updates = remember(context.applicationContext) {
+        PrismThemePublication.observe(context.applicationContext)
+    }
+    val snapshot by updates.collectAsState(initial = PackSnapshot())
+    val archetype = remember(snapshot, context.packageName) {
+        runCatching { snapshot.archetype(context.packageName) }.getOrDefault(BaselineMd3eArchetype)
+    }
+    val title = stringResource(R.string.interface_settings_title)
+    val qs = PrismNode.Toggle(
+        label = NodeLabel(
+            "qs-shape",
+            stringResource(R.string.qs_style_title),
+            stringResource(R.string.qs_style_summary),
+        ),
+        checked = qsStyleCircular,
+        onChange = { enabled ->
+            if (QSStyleSecureSettings.setCircular(context, enabled)) {
+                qsStyleCircular = QSStyleSecureSettings.isCircular(context)
+            } else {
+                Toast.makeText(context, R.string.qs_style_update_failed, Toast.LENGTH_SHORT).show()
+            }
+        },
+    )
+    val fontSummary = activeFont?.let { stringResource(R.string.custom_font_summary_active, it) }
+        ?: stringResource(R.string.custom_font_summary_default)
+    val font = PrismNode.Action(
+        label = NodeLabel("system-font", stringResource(R.string.custom_font_title), fontSummary),
+        invoke = { fontSettingsLauncher.launch(Intent(context, CustomFontActivity::class.java)) },
+    )
+    val styles = listOf(SystemIconStyle.DEFAULT, SystemIconStyle.PUI)
+    val icons = PrismNode.Choice(
+        label = NodeLabel(
+            "system-icons",
+            stringResource(R.string.system_small_icons_title),
+            stringResource(R.string.system_small_icons_summary),
+        ),
+        options = styles.map { systemIconStyleLabel(it) },
+        selected = styles.indexOf(activeIconStyle).coerceAtLeast(0),
+        enabled = !iconOperationRunning,
+        onSelect = { index ->
+            val style = styles.getOrNull(index)
+            if (style != null && activeIconStyle != style && !iconOperationRunning) {
+                iconOperationRunning = true
+                scope.launch {
+                    try {
+                        if (iconController.setStyle(style)) {
+                            activeIconStyle = style
+                        } else {
+                            Toast.makeText(context, R.string.system_small_icons_update_failed,
+                                Toast.LENGTH_SHORT).show()
+                        }
+                    } finally {
+                        iconOperationRunning = false
+                    }
+                }
+            }
+        },
+    )
+    val collections = listOf(
+        PrismCollection("qs", stringResource(R.string.interface_settings_category_qs), listOf(qs)),
+        PrismCollection(
+            "fonts",
+            stringResource(R.string.interface_settings_category_fonts),
+            listOf(font, PrismNode.Metric(
+                NodeLabel("font-info", stringResource(R.string.custom_font_title)),
+                stringResource(R.string.custom_font_footer),
+            )),
+        ),
+        PrismCollection("icons", stringResource(R.string.interface_settings_category_icons), listOf(icons)),
+    )
+    PrismHost(
+        shell = PrismShell(
+            title = title,
+            sections = listOf(PrismSection("interface", title, "", collections)),
+            selectedSection = "interface",
+            onSelectSection = {},
+            commands = listOf(
+                PrismNode.Action(NodeLabel("back", stringResource(R.string.app_name)), onNavigateUp),
+            ),
+        ),
+        archetype = archetype,
+    )
+}
+
+@Composable
+private fun systemIconStyleLabel(style: SystemIconStyle): String {
+    return stringResource(
+        when (style) {
+            SystemIconStyle.DEFAULT -> R.string.system_small_icons_default
+            SystemIconStyle.PUI -> R.string.system_small_icons_pui
+        }
+    )
+}

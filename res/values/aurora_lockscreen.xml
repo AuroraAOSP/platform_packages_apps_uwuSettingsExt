@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_ext_keyguard_widgets_title">锁屏小组件</string>
+    <string name="settings_ext_keyguard_widgets_summary">添加、排列和移除锁屏小组件</string>
+    <string name="settings_ext_keyguard_widgets_count">已添加 %1$d 个小组件</string>
+    <string name="settings_ext_lock_clock_style_title">锁屏时钟样式</string>
+    <string name="settings_ext_lock_clock_style_summary">选择锁屏时钟外观</string>
+</resources>

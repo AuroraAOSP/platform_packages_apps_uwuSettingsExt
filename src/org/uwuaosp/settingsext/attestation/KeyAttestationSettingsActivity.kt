@@ -167,6 +167,76 @@ private fun KeyAttestationSettingsScreen(refreshToken: Int, onNavigateUp: () -> 
         }
 
         Spacer(modifier = Modifier.height(8.dp))
+        val hideDeveloperCount =
+            remember(refreshToken) {
+                HideDeveloperStatusSecureSettings.getPackages(context).size
+            }
+        SettingsSection(title = stringResource(R.string.hide_developer_status_category)) {
+            item {
+                PreferenceRow(
+                    title = stringResource(R.string.hide_developer_status_title),
+                    summary =
+                        if (hideDeveloperCount == 0) {
+                            stringResource(R.string.hide_developer_status_empty)
+                        } else {
+                            pluralStringResource(
+                                R.plurals.hide_developer_status_count,
+                                hideDeveloperCount,
+                                hideDeveloperCount,
+                            )
+                        },
+                    onClick = {
+                        context.startActivity(
+                            Intent(context, AppSelectionActivity::class.java)
+                                .putExtra(
+                                    AppSelectionActivity.EXTRA_SELECTION_MODE,
+                                    AppSelectionActivity.SELECTION_MODE_HIDE_DEVELOPER_STATUS,
+                                )
+                        )
+                    },
+                )
+            }
+            item {
+                SettingsFooter(stringResource(R.string.hide_developer_status_footer))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+        val hideAppListCount =
+            remember(refreshToken) {
+                HideAppListSecureSettings.getPackages(context).size
+            }
+        SettingsSection(title = stringResource(R.string.hide_applist_category)) {
+            item {
+                PreferenceRow(
+                    title = stringResource(R.string.hide_applist_title),
+                    summary =
+                        if (hideAppListCount == 0) {
+                            stringResource(R.string.hide_applist_empty)
+                        } else {
+                            pluralStringResource(
+                                R.plurals.hide_applist_count,
+                                hideAppListCount,
+                                hideAppListCount,
+                            )
+                        },
+                    onClick = {
+                        context.startActivity(
+                            Intent(context, AppSelectionActivity::class.java)
+                                .putExtra(
+                                    AppSelectionActivity.EXTRA_SELECTION_MODE,
+                                    AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST,
+                                )
+                        )
+                    },
+                )
+            }
+            item {
+                SettingsFooter(stringResource(R.string.hide_applist_footer))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
         SettingsSection(title = stringResource(R.string.key_attestation_pif_category)) {
             item {
                 PreferenceRow(
