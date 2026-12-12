@@ -238,7 +238,7 @@ private fun LockscreenEditorScreen(onNavigateUp: () -> Unit) {
             label = NodeLabel(
                 "clock-liquid-glass",
                 "时钟字形液态玻璃",
-                "可独立关闭锁屏时钟液态玻璃而不影响其他界面",
+                "可独立关闭锁屏与桌面时钟液态玻璃而不影响其他界面",
             ),
             checked = clockLiquidGlass,
             onChange = { checked ->
@@ -249,6 +249,8 @@ private fun LockscreenEditorScreen(onNavigateUp: () -> Unit) {
                         .setPackage("com.android.systemui")
                         .putExtra("enabled", checked),
                 )
+                // Notify Launcher3 as well so the home clock updates immediately.
+                context.sendBroadcast(Intent("org.prismengine.action.THEME_CHANGED"))
             },
         ),
         PrismNode.Choice(
