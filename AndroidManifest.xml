@@ -158,6 +158,11 @@
             android:label="@string/smart_suggestions_settings_title" />
 
         <activity
+            android:name=".attestation.AuroraSpoofHubActivity"
+            android:exported="true"
+            android:label="环境隐藏与伪装" />
+
+        <activity
             android:name=".attestation.KeyAttestationSettingsActivity"
             android:exported="false"
             android:label="@string/key_attestation_settings_title" />

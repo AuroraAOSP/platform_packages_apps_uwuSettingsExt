@@ -48,6 +48,7 @@ import org.uwuaosp.compose.widget.preference.SettingsSectionHeader
 import org.uwuaosp.settingsext.R
 import org.uwuaosp.settingsext.SettingsExtTheme
 import android.app.ActivityManager
+import org.uwuaosp.settingsext.attestation.AuroraEnvHideConfig
 import org.uwuaosp.settingsext.attestation.HideAppListSecureSettings
 import org.uwuaosp.settingsext.attestation.HideDeveloperStatusSecureSettings
 import org.uwuaosp.settingsext.attestation.KeyAttestationSecureSettings
@@ -65,6 +66,7 @@ class AppSelectionActivity : ComponentActivity() {
         const val SELECTION_MODE_MOMENT_APP_JUMP = "moment_app_jump"
         const val SELECTION_MODE_HIDE_DEVELOPER_STATUS = "hide_developer_status"
         const val SELECTION_MODE_HIDE_APPLIST = "hide_applist"
+        const val SELECTION_MODE_AURORA_ENV_HIDE = "aurora_env_hide_packages"
         const val SELECTION_MODE_MUSIC_SUGGESTION = "music_suggestion"
         const val SELECTION_MODE_SINGLE_APP = "single_app"
     }
@@ -122,7 +124,8 @@ private fun AppSelectionScreen(
         mode == AppSelectionActivity.SELECTION_MODE_KEYBOX_EXCLUSION ||
             mode == AppSelectionActivity.SELECTION_MODE_MOMENT_APP_JUMP ||
             mode == AppSelectionActivity.SELECTION_MODE_HIDE_DEVELOPER_STATUS ||
-            mode == AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST
+            mode == AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST ||
+            mode == AppSelectionActivity.SELECTION_MODE_AURORA_ENV_HIDE
     var apps by remember { mutableStateOf<List<AppPickerEntry>>(emptyList()) }
     var selectedPackages by remember {
         mutableStateOf(
@@ -135,6 +138,8 @@ private fun AppSelectionScreen(
                     HideDeveloperStatusSecureSettings.getPackages(context).toSet()
                 AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST ->
                     HideAppListSecureSettings.getPackages(context).toSet()
+                AppSelectionActivity.SELECTION_MODE_AURORA_ENV_HIDE ->
+                    AuroraEnvHideConfig.getPackages(context).toSet()
                 AppSelectionActivity.SELECTION_MODE_MUSIC_SUGGESTION ->
                     setOf(
                         SmartSuggestionsSecureSettings.getMusicPackage(
@@ -159,7 +164,8 @@ private fun AppSelectionScreen(
                 withContext(Dispatchers.IO) {
                     if (mode == AppSelectionActivity.SELECTION_MODE_KEYBOX_EXCLUSION ||
                         mode == AppSelectionActivity.SELECTION_MODE_HIDE_DEVELOPER_STATUS ||
-                        mode == AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST) {
+                        mode == AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST ||
+                        mode == AppSelectionActivity.SELECTION_MODE_AURORA_ENV_HIDE) {
                         loadInstalledApps(context)
                     } else {
                         loadLaunchableApps(context)
@@ -218,6 +224,8 @@ private fun AppSelectionScreen(
                     stringResource(R.string.hide_developer_status_title)
                 AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST ->
                     stringResource(R.string.hide_applist_title)
+                AppSelectionActivity.SELECTION_MODE_AURORA_ENV_HIDE ->
+                    "环境隐藏应用名单"
                 AppSelectionActivity.SELECTION_MODE_MUSIC_SUGGESTION ->
                     stringResource(R.string.switch_music_suggestion_title)
                 else -> stringResource(R.string.app_picker_title)
@@ -366,6 +374,19 @@ private fun saveMultipleSelection(context: Context, mode: String, packages: Set<
         AppSelectionActivity.SELECTION_MODE_HIDE_APPLIST -> {
             val previous = HideAppListSecureSettings.getPackages(context).toSet()
             HideAppListSecureSettings.setPackages(context, packages.toList())
+            val changed = (previous - packages) + (packages - previous)
+            val activityManager = context.getSystemService(ActivityManager::class.java) ?: return
+            for (packageName in changed) {
+                runCatching {
+                    activityManager.javaClass
+                        .getMethod("forceStopPackage", String::class.java)
+                        .invoke(activityManager, packageName)
+                }
+            }
+        }
+        AppSelectionActivity.SELECTION_MODE_AURORA_ENV_HIDE -> {
+            val previous = AuroraEnvHideConfig.getPackages(context).toSet()
+            AuroraEnvHideConfig.setPackages(context, packages)
             val changed = (previous - packages) + (packages - previous)
             val activityManager = context.getSystemService(ActivityManager::class.java) ?: return
             for (packageName in changed) {
