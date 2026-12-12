@@ -33,7 +33,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import java.io.File
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 import org.prismengine.core.BaselineMd3eArchetype
 import org.prismengine.core.NodeLabel
 import org.prismengine.core.PRISM_FOLLOW_SYSTEM_COLORS
@@ -50,8 +52,6 @@ import org.uwuaosp.settingsext.SettingsExtTheme
 import org.uwuaosp.settingsext.powermenu.PowerMenuSettingsActivity
 import org.uwuaosp.settingsext.qsstyle.QSStyleSecureSettings
 import org.uwuaosp.settingsext.volumepanel.VolumePanelSettingsActivity
-import java.io.File
-import org.json.JSONObject
 
 class InterfaceSettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -290,7 +290,7 @@ private fun InterfaceSettingsScreen(onNavigateUp: () -> Unit) {
     val glassFile = remember { File("/data/system/prism/active/glass.json") }
     fun readGlassJson(): JSONObject = runCatching {
         val secure = Settings.Secure.getStringForUser(
-            context.contentResolver, "prism_glass_json", UserHandle.USER_CURRENT)
+            context.contentResolver, "prism_glass_json", UserHandle.myUserId())
         if (!secure.isNullOrBlank()) JSONObject(secure)
         else if (glassFile.isFile) JSONObject(glassFile.readText())
         else JSONObject()
@@ -301,17 +301,18 @@ private fun InterfaceSettingsScreen(onNavigateUp: () -> Unit) {
         mutator(next)
         glassJson = next
         val payload = next.toString()
-        // Store the full config in a secure setting: the Settings process cannot reliably write
-        // /data/system/prism, which is why the toggles previously appeared to do nothing.
-        runCatching {
+        val ok = runCatching {
             Settings.Secure.putStringForUser(
                 context.contentResolver,
                 "prism_glass_json",
                 payload,
-                UserHandle.USER_CURRENT,
+                UserHandle.myUserId(),
             )
+        }.getOrDefault(false)
+        if (!ok) {
+            Toast.makeText(context, "写入液态玻璃设置失败，请检查权限", Toast.LENGTH_SHORT).show()
         }
-        // SystemUI re-reads the secure config and refreshes already-attached glass surfaces.
+        // SystemUI & Launcher3 re-read Settings.Secure.prism_glass_json and refresh immediately.
         context.sendBroadcast(Intent("org.prismengine.action.THEME_CHANGED"))
     }
     val glassEnabled = glassJson.optBoolean("enabled", true)
@@ -338,6 +339,8 @@ private fun InterfaceSettingsScreen(onNavigateUp: () -> Unit) {
     val glassLock = glassJson.optBoolean("lock", true)
     val glassVolume = glassJson.optBoolean("volumePanel", true)
     val glassPower = glassJson.optBoolean("powerMenu", true)
+    val glassLauncherSearch = glassJson.optBoolean("launcherSearch", true)
+    val glassRecentsDock = glassJson.optBoolean("recentsDock", true)
 
     val liquidGlassNodes = buildList<PrismNode> {
         add(
@@ -349,30 +352,44 @@ private fun InterfaceSettingsScreen(onNavigateUp: () -> Unit) {
         )
         add(
             PrismNode.Toggle(
-                label = NodeLabel("glass-qs", "QS 面板液态玻璃", "仅控制通知/快捷设置面板"),
+                label = NodeLabel("glass-qs", "QS 面板与通知液态玻璃", "控制快捷设置磁贴、亮度滑块与通知卡片"),
                 checked = glassQs,
                 onChange = { v -> updateGlass { it.put("qs", v) } },
             ),
         )
         add(
             PrismNode.Toggle(
-                label = NodeLabel("glass-lock", "锁屏时钟液态玻璃", "仅控制锁屏/桌面时钟玻璃底层"),
+                label = NodeLabel("glass-lock", "锁屏与桌面时钟液态玻璃", "控制锁屏、解锁飞行与桌面时钟玻璃"),
                 checked = glassLock,
                 onChange = { v -> updateGlass { it.put("lock", v) } },
             ),
         )
         add(
             PrismNode.Toggle(
-                label = NodeLabel("glass-volume", "音量面板液态玻璃", "仅控制音量面板"),
+                label = NodeLabel("glass-volume", "音量面板液态玻璃", "控制音量面板卡片与滑块"),
                 checked = glassVolume,
                 onChange = { v -> updateGlass { it.put("volumePanel", v) } },
             ),
         )
         add(
             PrismNode.Toggle(
-                label = NodeLabel("glass-power", "电源菜单液态玻璃", "仅控制电源菜单"),
+                label = NodeLabel("glass-power", "电源菜单液态玻璃", "控制电源菜单容器与按键"),
                 checked = glassPower,
                 onChange = { v -> updateGlass { it.put("powerMenu", v) } },
+            ),
+        )
+        add(
+            PrismNode.Toggle(
+                label = NodeLabel("glass-launcher-search", "桌面搜索栏液态玻璃", "控制主页与应用抽屉搜索栏"),
+                checked = glassLauncherSearch,
+                onChange = { v -> updateGlass { it.put("launcherSearch", v) } },
+            ),
+        )
+        add(
+            PrismNode.Toggle(
+                label = NodeLabel("glass-recents-dock", "多任务 Dock 液态玻璃", "控制最近任务悬浮胶囊 Dock"),
+                checked = glassRecentsDock,
+                onChange = { v -> updateGlass { it.put("recentsDock", v) } },
             ),
         )
         add(
