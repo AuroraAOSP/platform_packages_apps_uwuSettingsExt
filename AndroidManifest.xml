@@ -178,6 +178,26 @@
             android:label="@string/app_picker_title" />
 
         <activity
+            android:name=".statusbar.StatusBarLayoutSettingsActivity"
+            android:exported="false"
+            android:label="状态栏边距与隐私占位" />
+
+        <activity
+            android:name=".statusbar.BatteryBarSettingsActivity"
+            android:exported="false"
+            android:label="顶部电量指示条" />
+
+        <activity
+            android:name=".statusbar.CutoutRingSettingsActivity"
+            android:exported="false"
+            android:label="镜头环" />
+
+        <activity
+            android:name=".statusbar.DynamicBarSettingsActivity"
+            android:exported="false"
+            android:label="动态栏" />
+
+        <activity
             android:name=".smartsuggestions.SmartSuggestionsClipboardRulesActivity"
             android:exported="false"
             android:label="@string/clipboard_rule_settings_title" />

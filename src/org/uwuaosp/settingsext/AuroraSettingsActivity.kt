@@ -48,6 +48,10 @@ import org.uwuaosp.settingsext.attestation.AuroraSpoofHubActivity
 import org.uwuaosp.settingsext.depthwallpaper.DepthWallpaperActivity
 import org.uwuaosp.settingsext.lockscreen.LockscreenEditorActivity
 import org.uwuaosp.settingsext.powermenu.PowerMenuSettingsActivity
+import org.uwuaosp.settingsext.statusbar.BatteryBarSettingsActivity
+import org.uwuaosp.settingsext.statusbar.CutoutRingSettingsActivity
+import org.uwuaosp.settingsext.statusbar.DynamicBarSettingsActivity
+import org.uwuaosp.settingsext.statusbar.StatusBarLayoutSettingsActivity
 import org.uwuaosp.settingsext.util.SettingsHomepageIcon
 import org.uwuaosp.settingsext.volumepanel.VolumePanelSettingsActivity
 import org.uwuaosp.settingsext.weather.LockscreenWeatherSettingsActivity
@@ -241,6 +245,66 @@ private fun AuroraSettingsHomeScreen(onNavigateUp: () -> Unit) {
                     onClick = {
                         context.startActivity(
                             Intent(context, PowerMenuSettingsActivity::class.java),
+                        )
+                    },
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+        SettingsSection(title = "状态栏与灵动交互") {
+            item {
+                PreferenceRow(
+                    title = "状态栏边距与隐私占位",
+                    summary = "自由调节状态栏左/右/上边距与隐私指示器预留空隙",
+                    iconContent = {
+                        SettingsHomepageIcon(iconRes = R.drawable.ic_interface_settings)
+                    },
+                    onClick = {
+                        context.startActivity(
+                            Intent(context, StatusBarLayoutSettingsActivity::class.java),
+                        )
+                    },
+                )
+            }
+            item {
+                PreferenceRow(
+                    title = "顶部电量指示条",
+                    summary = "状态栏顶部实时电量进度条、渐变配色与 Prism 主题联动",
+                    iconContent = {
+                        SettingsHomepageIcon(iconRes = R.drawable.ic_interface_settings)
+                    },
+                    onClick = {
+                        context.startActivity(
+                            Intent(context, BatteryBarSettingsActivity::class.java),
+                        )
+                    },
+                )
+            }
+            item {
+                PreferenceRow(
+                    title = "镜头环 (Cutout Ring)",
+                    summary = "环绕挖孔的下载、电量、充电脉冲与音乐进度光环，支持 Prism 联动",
+                    iconContent = {
+                        SettingsHomepageIcon(iconRes = R.drawable.ic_interface_settings)
+                    },
+                    onClick = {
+                        context.startActivity(
+                            Intent(context, CutoutRingSettingsActivity::class.java),
+                        )
+                    },
+                )
+            }
+            item {
+                PreferenceRow(
+                    title = "动态栏 (Dynamic Bar)",
+                    summary = "状态栏与锁屏灵动胶囊、实时歌词与 Prism 液态玻璃交互卡片",
+                    iconContent = {
+                        SettingsHomepageIcon(iconRes = R.drawable.ic_interface_settings)
+                    },
+                    onClick = {
+                        context.startActivity(
+                            Intent(context, DynamicBarSettingsActivity::class.java),
                         )
                     },
                 )
