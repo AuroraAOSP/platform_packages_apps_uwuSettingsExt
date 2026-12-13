@@ -53,6 +53,7 @@ import org.uwuaosp.settingsext.statusbar.CutoutRingSettingsActivity
 import org.uwuaosp.settingsext.statusbar.DynamicBarSettingsActivity
 import org.uwuaosp.settingsext.statusbar.StatusBarLayoutSettingsActivity
 import org.uwuaosp.settingsext.util.SettingsHomepageIcon
+import org.uwuaosp.settingsext.pixelmotion.PixelMotionStudioActivity
 import org.uwuaosp.settingsext.volumepanel.VolumePanelSettingsActivity
 import org.uwuaosp.settingsext.weather.LockscreenWeatherSettingsActivity
 
@@ -221,6 +222,20 @@ private fun AuroraSettingsHomeScreen(onNavigateUp: () -> Unit) {
 
         Spacer(modifier = Modifier.height(8.dp))
         SettingsSection(title = stringResource(R.string.aurora_settings_category_controls)) {
+            item {
+                PreferenceRow(
+                    title = stringResource(R.string.aurora_pixel_motion_title),
+                    summary = stringResource(R.string.aurora_pixel_motion_summary),
+                    iconContent = {
+                        SettingsHomepageIcon(iconRes = R.drawable.ic_interface_settings)
+                    },
+                    onClick = {
+                        context.startActivity(
+                            Intent(context, PixelMotionStudioActivity::class.java),
+                        )
+                    },
+                )
+            }
             item {
                 PreferenceRow(
                     title = stringResource(R.string.aurora_volume_panel_title),
