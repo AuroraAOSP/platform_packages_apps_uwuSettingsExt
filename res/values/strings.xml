@@ -21,6 +21,9 @@
     <string name="aurora_settings_category_prism">Theme &amp; Prism</string>
     <string name="aurora_settings_category_lockscreen">Lockscreen &amp; wallpaper</string>
     <string name="aurora_settings_category_controls">System controls</string>
+    <string name="aurora_settings_category_privacy">Privacy &amp; environment</string>
+    <string name="aurora_spoof_hub_title">Environment Hide &amp; Spoofing</string>
+    <string name="aurora_spoof_hub_summary">Per-app Bionic hide, device spoofing, Keybox and PIF center</string>
     <string name="aurora_lockscreen_editor_title">Lockscreen editor</string>
     <string name="aurora_lockscreen_editor_summary">Clock styles, liquid glass glyphs, continuous clock, colors and layout</string>
     <string name="aurora_volume_panel_title">Volume panel customization</string>
@@ -31,7 +34,7 @@
     <string name="settings_ext_category_privacy_security">Privacy &amp; security</string>
     <string name="settings_ext_category_intelligence">Intelligence</string>
     <string name="settings_ext_prism_title">Prism</string>
-    <string name="settings_ext_key_attestation_title">Spoofing Settings</string>
+    <string name="settings_ext_key_attestation_title">Environment Hide &amp; Spoofing</string>
     <string name="settings_ext_smart_suggestions_title">Smart Suggestions</string>
     <string name="settings_ext_launcher_settings_title">Home screen settings</string>
     <string name="settings_ext_lyric_fetch_title">Status Bar Lyric</string>

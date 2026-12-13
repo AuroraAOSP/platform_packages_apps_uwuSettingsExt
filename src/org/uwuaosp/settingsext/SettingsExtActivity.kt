@@ -42,6 +42,7 @@ import org.uwuaosp.compose.widget.preference.SettingsSection
 import org.uwuaosp.compose.widget.scaffold.SettingsScaffold
 import org.uwuaosp.compose.widget.ui.SettingsIllustrationHeader
 import org.uwuaosp.settingsext.util.SettingsHomepageIcon
+import org.uwuaosp.settingsext.attestation.AuroraSpoofHubActivity
 import org.uwuaosp.settingsext.attestation.KeyAttestationSettingsActivity
 import org.uwuaosp.settingsext.background.BackgroundManagementActivity
 import org.uwuaosp.settingsext.externaldesktop.ExternalDesktopSecureSettings
@@ -221,14 +222,14 @@ private fun SettingsExtHomeScreen(onNavigateUp: () -> Unit) {
         SettingsSection(title = stringResource(R.string.settings_ext_category_privacy_security)) {
             item {
                 PreferenceRow(
-            title = stringResource(R.string.settings_ext_key_attestation_title),
-            summary = "",
-            showSummary = false,
+            title = stringResource(R.string.aurora_spoof_hub_title),
+            summary = stringResource(R.string.aurora_spoof_hub_summary),
+            showSummary = true,
             iconContent = {
                 SettingsHomepageIcon(iconRes = R.drawable.ic_spoofing)
             },
             onClick = {
-                context.startActivity(Intent(context, KeyAttestationSettingsActivity::class.java))
+                context.startActivity(Intent(context, AuroraSpoofHubActivity::class.java))
             },
                 )
             }

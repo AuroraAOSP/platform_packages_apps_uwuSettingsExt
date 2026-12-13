@@ -158,6 +158,16 @@
             android:label="@string/smart_suggestions_settings_title" />
 
         <activity
+            android:name=".attestation.AuroraSpoofHubActivity"
+            android:exported="true"
+            android:label="@string/aurora_spoof_hub_title">
+            <intent-filter>
+                <action android:name="org.auroraaosp.action.ENV_HIDE_SPOOF_HUB" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name=".attestation.KeyAttestationSettingsActivity"
             android:exported="false"
             android:label="@string/key_attestation_settings_title" />

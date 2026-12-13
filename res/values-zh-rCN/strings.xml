@@ -21,6 +21,9 @@
     <string name="aurora_settings_category_prism">主题与 Prism</string>
     <string name="aurora_settings_category_lockscreen">锁屏与壁纸</string>
     <string name="aurora_settings_category_controls">系统交互</string>
+    <string name="aurora_settings_category_privacy">隐私与环境伪装</string>
+    <string name="aurora_spoof_hub_title">环境隐藏与伪装</string>
+    <string name="aurora_spoof_hub_summary">按应用 Bionic 隐藏、设备伪装与 Keybox / PIF 中心</string>
     <string name="aurora_lockscreen_editor_title">锁屏编辑</string>
     <string name="aurora_lockscreen_editor_summary">表盘样式、字形液态玻璃、连贯时钟、字体颜色与边距全套自定义</string>
     <string name="aurora_volume_panel_title">音量面板自定义</string>
@@ -31,7 +34,7 @@
     <string name="settings_ext_category_privacy_security">隐私与安全</string>
     <string name="settings_ext_category_intelligence">智能功能</string>
     <string name="settings_ext_prism_title">Prism</string>
-    <string name="settings_ext_key_attestation_title">伪装设置</string>
+    <string name="settings_ext_key_attestation_title">环境隐藏与伪装</string>
     <string name="settings_ext_smart_suggestions_title">智能建议</string>
     <string name="settings_ext_launcher_settings_title">主屏幕设置</string>
     <string name="settings_ext_lyric_fetch_title">状态栏歌词</string>
