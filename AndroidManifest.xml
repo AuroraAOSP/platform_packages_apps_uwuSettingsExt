@@ -160,7 +160,12 @@
         <activity
             android:name=".attestation.AuroraSpoofHubActivity"
             android:exported="true"
-            android:label="环境隐藏与伪装" />
+            android:label="@string/aurora_spoof_hub_title">
+            <intent-filter>
+                <action android:name="org.auroraaosp.action.ENV_HIDE_SPOOF_HUB" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".attestation.KeyAttestationSettingsActivity"

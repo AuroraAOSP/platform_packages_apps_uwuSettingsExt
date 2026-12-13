@@ -222,9 +222,9 @@ private fun SettingsExtHomeScreen(onNavigateUp: () -> Unit) {
         SettingsSection(title = stringResource(R.string.settings_ext_category_privacy_security)) {
             item {
                 PreferenceRow(
-            title = stringResource(R.string.settings_ext_key_attestation_title),
-            summary = "",
-            showSummary = false,
+            title = stringResource(R.string.aurora_spoof_hub_title),
+            summary = stringResource(R.string.aurora_spoof_hub_summary),
+            showSummary = true,
             iconContent = {
                 SettingsHomepageIcon(iconRes = R.drawable.ic_spoofing)
             },

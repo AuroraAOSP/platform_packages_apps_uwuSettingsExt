@@ -44,6 +44,7 @@ import org.uwuaosp.compose.widget.preference.PreferenceRow
 import org.uwuaosp.compose.widget.preference.SettingsSection
 import org.uwuaosp.compose.widget.scaffold.SettingsScaffold
 import org.uwuaosp.settingsext.aod.AodWallpaperSettingsActivity
+import org.uwuaosp.settingsext.attestation.AuroraSpoofHubActivity
 import org.uwuaosp.settingsext.depthwallpaper.DepthWallpaperActivity
 import org.uwuaosp.settingsext.lockscreen.LockscreenEditorActivity
 import org.uwuaosp.settingsext.powermenu.PowerMenuSettingsActivity
@@ -240,6 +241,24 @@ private fun AuroraSettingsHomeScreen(onNavigateUp: () -> Unit) {
                     onClick = {
                         context.startActivity(
                             Intent(context, PowerMenuSettingsActivity::class.java),
+                        )
+                    },
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+        SettingsSection(title = stringResource(R.string.aurora_settings_category_privacy)) {
+            item {
+                PreferenceRow(
+                    title = stringResource(R.string.aurora_spoof_hub_title),
+                    summary = stringResource(R.string.aurora_spoof_hub_summary),
+                    iconContent = {
+                        SettingsHomepageIcon(iconRes = R.drawable.ic_spoofing)
+                    },
+                    onClick = {
+                        context.startActivity(
+                            Intent(context, AuroraSpoofHubActivity::class.java),
                         )
                     },
                 )
