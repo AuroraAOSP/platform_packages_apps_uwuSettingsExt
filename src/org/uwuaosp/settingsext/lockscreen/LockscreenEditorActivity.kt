@@ -244,6 +244,17 @@ private fun LockscreenEditorScreen(onNavigateUp: () -> Unit) {
             onChange = { checked ->
                 clockLiquidGlass = checked
                 warnWriteFailure(putSecInt(context, "lock_screen_clock_liquid_glass", if (checked) 1 else 0))
+                runCatching {
+                    val cur = Settings.Secure.getString(context.contentResolver, "prism_glass_json")
+                    val obj = if (!cur.isNullOrBlank()) org.json.JSONObject(cur) else org.json.JSONObject()
+                    if (checked && !obj.optBoolean("enabled", true)) obj.put("enabled", true)
+                    obj.put("lock", checked)
+                    context.sendBroadcast(
+                        Intent("org.auroraaosp.action.SET_PRISM_GLASS")
+                            .setPackage("com.android.systemui")
+                            .putExtra("glass_json", obj.toString()),
+                    )
+                }
                 context.sendBroadcast(
                     Intent("org.auroraaosp.action.SET_CLOCK_GLASS")
                         .setPackage("com.android.systemui")

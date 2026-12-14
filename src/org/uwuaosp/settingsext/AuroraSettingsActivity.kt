@@ -126,15 +126,9 @@ private fun AuroraSettingsHomeScreen(onNavigateUp: () -> Unit) {
                         SettingsHomepageIcon(iconRes = R.drawable.ic_interface_settings)
                     },
                     onClick = {
-                        val galleryIntent = Intent("com.android.wallpaper.action.LOCK_SCREENS")
-                            .setPackage("com.android.wallpaper")
-                        if (galleryIntent.resolveActivity(context.packageManager) != null) {
-                            context.startActivity(galleryIntent)
-                        } else {
-                            context.startActivity(
-                                Intent(context, LockscreenEditorActivity::class.java),
-                            )
-                        }
+                        context.startActivity(
+                            Intent(context, LockscreenEditorActivity::class.java),
+                        )
                     },
                 )
             }
@@ -146,13 +140,9 @@ private fun AuroraSettingsHomeScreen(onNavigateUp: () -> Unit) {
                         SettingsHomepageIcon(iconRes = R.drawable.ic_interface_settings)
                     },
                     onClick = {
-                        runCatching {
-                            context.startActivity(
-                                Intent().setComponent(
-                                    ComponentName(SYSTEMUI_PACKAGE, LOCK_CLOCK_PICKER_ACTIVITY),
-                                ),
-                            )
-                        }
+                        context.startActivity(
+                            Intent(context, org.uwuaosp.settingsext.lockscreen.LockscreenClockPreviewActivity::class.java),
+                        )
                     },
                 )
             }

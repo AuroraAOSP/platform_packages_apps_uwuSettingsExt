@@ -43,7 +43,6 @@ import org.uwuaosp.compose.widget.scaffold.SettingsScaffold
 import org.uwuaosp.compose.widget.ui.SettingsIllustrationHeader
 import org.uwuaosp.settingsext.util.SettingsHomepageIcon
 import org.uwuaosp.settingsext.attestation.AuroraSpoofHubActivity
-import org.uwuaosp.settingsext.attestation.KeyAttestationSettingsActivity
 import org.uwuaosp.settingsext.background.BackgroundManagementActivity
 import org.uwuaosp.settingsext.externaldesktop.ExternalDesktopSecureSettings
 import org.uwuaosp.settingsext.externaldesktop.ExternalDesktopSettingsActivity

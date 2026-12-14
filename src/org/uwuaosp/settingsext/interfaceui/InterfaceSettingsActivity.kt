@@ -568,36 +568,6 @@ private fun InterfaceSettingsScreen(onNavigateUp: () -> Unit) {
         ),
         PrismCollection("liquid-glass", "液态玻璃风格与光学调节", liquidGlassNodes),
         PrismCollection("qs", stringResource(R.string.interface_settings_category_qs), listOf(qs)),
-        PrismCollection(
-            "system-overlays",
-            "系统面板与交互",
-            listOf(
-                PrismNode.Action(
-                    label = NodeLabel(
-                        "volume-panel-settings",
-                        "音量面板多样式",
-                        "PenguinOS 五种样式、左右侧、超时、ColorOS 动效与 Prism 液态玻璃",
-                    ),
-                    invoke = {
-                        context.startActivity(
-                            Intent(context, VolumePanelSettingsActivity::class.java)
-                        )
-                    },
-                ),
-                PrismNode.Action(
-                    label = NodeLabel(
-                        "power-menu-settings",
-                        "自定义电源菜单",
-                        "交互网格拖拽缩放、高级重启、手电筒/截屏与 Prism 液态玻璃",
-                    ),
-                    invoke = {
-                        context.startActivity(
-                            Intent(context, PowerMenuSettingsActivity::class.java)
-                        )
-                    },
-                ),
-            ),
-        ),
         PrismCollection("surface-blur", "面板透明度与模糊", surfaceBlurNodes),
         PrismCollection(
             "fonts",

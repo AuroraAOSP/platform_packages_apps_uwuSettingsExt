@@ -115,6 +115,55 @@ class LockscreenClockPreviewFragment : PreferenceFragmentCompat() {
         ).coerceIn(0, ClockUtils.CLOCK_LAYOUTS.lastIndex)
         currentStyleIndex = appliedStyleIndex
 
+        findPreference<androidx.preference.SwitchPreferenceCompat>("lock_screen_clock_liquid_glass")?.apply {
+            val glassRaw = Settings.Secure.getStringForUser(
+                ctx.contentResolver, "prism_glass_json", UserHandle.myUserId()
+            )
+            val jsonLockEnabled = runCatching {
+                if (glassRaw.isNullOrBlank()) true
+                else {
+                    val obj = org.json.JSONObject(glassRaw)
+                    obj.optBoolean("enabled", true) && obj.optBoolean("lock", true)
+                }
+            }.getOrDefault(true)
+            val settingEnabled = Settings.Secure.getIntForUser(
+                ctx.contentResolver, "lock_screen_clock_liquid_glass", 1, UserHandle.myUserId()
+            ) != 0
+            isChecked = jsonLockEnabled && settingEnabled
+            setOnPreferenceChangeListener { _, newValue ->
+                val enabled = newValue as? Boolean ?: true
+                Settings.Secure.putIntForUser(
+                    ctx.contentResolver,
+                    "lock_screen_clock_liquid_glass",
+                    if (enabled) 1 else 0,
+                    UserHandle.myUserId(),
+                )
+                val updatedJson = runCatching {
+                    val cur = Settings.Secure.getStringForUser(
+                        ctx.contentResolver, "prism_glass_json", UserHandle.myUserId()
+                    )
+                    val obj = if (!cur.isNullOrBlank()) org.json.JSONObject(cur) else org.json.JSONObject()
+                    if (enabled && !obj.optBoolean("enabled", true)) obj.put("enabled", true)
+                    obj.put("lock", enabled)
+                    obj.toString()
+                }.getOrNull()
+                if (updatedJson != null) {
+                    ctx.sendBroadcast(
+                        android.content.Intent("org.auroraaosp.action.SET_PRISM_GLASS")
+                            .setPackage("com.android.systemui")
+                            .putExtra("glass_json", updatedJson)
+                    )
+                }
+                ctx.sendBroadcast(
+                    android.content.Intent("org.auroraaosp.action.SET_CLOCK_GLASS")
+                        .setPackage("com.android.systemui")
+                        .putExtra("enabled", enabled)
+                )
+                ctx.sendBroadcast(android.content.Intent("org.prismengine.action.THEME_CHANGED"))
+                true
+            }
+        }
+
         findPreference<Preference>("lock_screen_custom_clock_custom_color")?.apply {
             updateCustomColorSummary(this)
             setOnPreferenceClickListener {
