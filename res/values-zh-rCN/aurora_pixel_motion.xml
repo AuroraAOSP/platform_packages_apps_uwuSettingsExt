@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_pixel_motion_title">PixelMotion 动效引擎</string>
+    <string name="aurora_pixel_motion_summary">物理弹簧曲线、多任务 Dock、G2 连续曲率圆角、助手角标与系统级动效 (Prism)</string>
+</resources>

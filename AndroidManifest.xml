@@ -69,6 +69,11 @@
             android:label="音量面板自定义" />
 
         <activity
+            android:name=".pixelmotion.PixelMotionStudioActivity"
+            android:exported="true"
+            android:label="@string/aurora_pixel_motion_title" />
+
+        <activity
             android:name=".powermenu.PowerMenuSettingsActivity"
             android:exported="true"
             android:label="电源菜单自定义" />
